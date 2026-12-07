@@ -1,0 +1,137 @@
+
+{% extends "core/base.html" %}
+
+{% block title %}Všetky správy | Moje portfólio{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-section">
+
+    <a href="{% url 'dashboard' %}" class="back-link">
+        ← Späť na Dashboard
+    </a>
+
+    <h1>Všetky správy</h1>
+
+
+<form method="GET"
+      action="{% url 'message_list' %}"
+      class="message-search">
+
+    <input
+        type="text"
+        name="q"
+        value="{{ query }}"
+        placeholder="Hľadať meno, e-mail alebo správu..."
+    >
+
+    <input
+        type="hidden"
+        name="status"
+        value="{{ status }}"
+    >
+
+    <button type="submit" class="btn-primary">
+        Hľadať
+    </button>
+
+</form>
+
+
+
+<div class="message-filters">
+
+    <a href="?status=all&amp;q={{ query|urlencode }}"
+       class="{% if status == 'all' %}active{% endif %}">
+        Všetky
+    </a>
+
+    <a href="?status=unread&amp;q={{ query|urlencode }}"
+       class="{% if status == 'unread' %}active{% endif %}">
+        Neprečítané
+    </a>
+
+    <a href="?status=read&amp;q={{ query|urlencode }}"
+       class="{% if status == 'read' %}active{% endif %}">
+        Prečítané
+    </a>
+
+
+</div>
+
+
+    <p class="dashboard-welcome">
+        Celkový počet správ: {{ total_messages }}
+    </p>
+
+    <div class="dashboard-messages">
+
+        {% for message in page_obj %}
+            <div class="message-card">
+
+                <div class="message-header">
+                    <h3>{{ message.name }}</h3>
+
+                    {% if message.is_read %}
+                        <span class="message-status read">
+                            Prečítaná
+                        </span>
+                    {% else %}
+                        <span class="message-status unread">
+                            Neprečítaná
+                        </span>
+                    {% endif %}
+                </div>
+
+                <p class="message-email">
+                    {{ message.email }}
+                </p>
+
+                <p class="message-content">
+                    {{ message.message|truncatechars:150 }}
+                </p>
+
+                <a
+                    href="{% url 'message_detail' message.id %}"
+                    class="message-detail-link"
+                >
+                    Zobraziť detail →
+                </a>
+
+            </div>
+        {% empty %}
+            <p>Zatiaľ nemáš žiadne správy.</p>
+        {% endfor %}
+
+    </div>
+
+    
+
+{% if page_obj.has_other_pages %}
+    <nav class="pagination" aria-label="Stránkovanie správ">
+
+        {% if page_obj.has_previous %}
+            <a href="?status={{ status }}&amp;q={{ query|urlencode }}&amp;page={{ page_obj.previous_page_number }}">
+                ← Predchádzajúca
+            </a>
+        {% endif %}
+
+        <span>
+            Stránka {{ page_obj.number }}
+            z {{ page_obj.paginator.num_pages }}
+        </span>
+
+        {% if page_obj.has_next %}
+            <a href="?status={{ status }}&amp;q={{ query|urlencode }}&amp;page={{ page_obj.next_page_number }}">
+                Ďalšia →
+            </a>
+        {% endif %}
+
+    </nav>
+{% endif %}
+
+
+
+</section>
+
+{% endblock %}

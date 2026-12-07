@@ -1,0 +1,26 @@
+
+{% extends "core/base.html" %}
+
+{% block title %}Prihlásenie | Moje portfólio{% endblock %}
+
+{% block content %}
+
+<section class="auth-section">
+    <h1>Prihlásenie</h1>
+
+    <form method="POST" class="auth-form">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <input type="hidden"
+               name="next"
+               value="{{ next }}">
+
+        <button type="submit" class="btn-primary">
+            Prihlásiť sa
+        </button>
+    </form>
+</section>
+
+{% endblock %}

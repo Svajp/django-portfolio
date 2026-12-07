@@ -1,0 +1,55 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Moje portfólio{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'core/css/style.css' %}">
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <a href="{% url 'home' %}" class="logo">RM<span>.</span></a>
+
+            <div class="nav-links">
+                <a href="{% url 'home' %}">Domov</a>
+                <a href="#about">O mne</a>
+                <a href="#projects">Projekty</a>
+                <a href="{% url 'contact' %}">Kontakt</a>
+                
+                {% if user.is_staff and perms.core.view_contactmessage %}
+                <a href="{% url 'dashboard' %}">Dashboard</a>
+                <span class="nav-username">
+                    {{ user.username }}
+                </span>
+
+                <form method="POST" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button type="submit" class="nav-logout">
+                        Odhlásiť sa
+                    </button>
+                </form>
+            {% else %}
+                <a href="{% url 'login' %}">Prihlásiť sa</a>
+            {% endif %}
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer>
+        <p>© 2026 Moje portfólio. Vytvorené pomocou Django.</p>
+    </footer>
+
+</body>
+</html>

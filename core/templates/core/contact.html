@@ -1,0 +1,29 @@
+
+{% extends "core/base.html" %}
+
+{% block title %}Kontakt | Moje portfólio{% endblock %}
+
+{% block content %}
+
+<section class="contact-section">
+    <h1>Kontaktuj ma</h1>
+    <p>Máš otázku alebo záujem o spoluprácu? Napíš mi.</p>
+
+    {% if success %}
+        <div class="success-message">
+            Správa bola úspešne spracovaná!
+        </div>
+    {% else %}
+        <form method="POST" class="contact-form">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit" class="btn-primary">
+                Odoslať správu
+            </button>
+        </form>
+    {% endif %}
+</section>
+
+{% endblock %}

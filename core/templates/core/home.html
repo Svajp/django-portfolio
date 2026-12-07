@@ -1,0 +1,63 @@
+
+{% extends "core/base.html" %}
+
+{% block title %}Domov | Moje portfólio{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <div class="hero-content">
+        <p class="hero-label">PYTHON & DJANGO DEVELOPER</p>
+
+        <h1>Ahoj, som {{ name }}.</h1>
+
+        <p class="hero-description">
+            Učím sa Python a Django a vytváram vlastné
+            aplikácie, ktoré riešia reálne problémy.
+        </p>
+
+        <a href="#projects" class="btn-primary">
+            Pozrieť projekty
+        </a>
+    </div>
+</section>
+
+
+<section id="projects" class="projects-section">
+    <div class="section-heading">
+        <p class="section-label">PORTFÓLIO</p>
+        <h2>Moje projekty</h2>
+        <p>Projekty, na ktorých pracujem a učím sa nové technológie.</p>
+    </div>
+
+    <div class="projects-grid">
+        {% for project in projects %}
+            <article class="project-card">
+                <h3>{{ project.title }}</h3>
+
+                <a href="{% url 'project_detail' project.id %}" class="project-detail-link">
+                    Zobraziť detail →
+                </a>
+
+                <p>{{ project.description }}</p>
+
+                <div class="project-tech">
+                    {{ project.technologies }}
+                </div>
+
+                {% if project.github_url %}
+                    <a href="{{ project.github_url }}"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Zobraziť na GitHube →
+                    </a>
+                {% endif %}
+            </article>
+        {% empty %}
+            <p>Zatiaľ tu nie sú žiadne projekty.</p>
+        {% endfor %}
+    </div>
+</section>
+
+
+{% endblock %}

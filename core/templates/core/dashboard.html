@@ -1,0 +1,83 @@
+
+{% extends "core/base.html" %}
+
+{% block title %}Dashboard | Moje portfólio{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-section">
+    <p class="section-label">SÚKROMNÁ SEKCIA</p>
+
+    <h1>Dashboard</h1>
+
+    <p class="dashboard-welcome">
+        Vitaj späť, {{ user.username }}!
+    </p>
+
+<div class="dashboard-grid">
+
+    <div class="dashboard-messages">
+    <h2>Posledné správy</h2>
+    <a href="{% url 'message_list' %}" class="message-detail-link">
+    Zobraziť všetky správy →
+    </a>
+
+    {% for message in recent_messages %}
+        <div class="message-card">
+
+            <div class="message-header">
+                <h3>{{ message.name }}</h3>
+
+
+                {% if message.is_read %}
+                <span class="message-status read">
+                    Prečítaná
+                </span>
+                {% else %}
+                <span class="message-status unread">
+                    Neprečítaná
+                </span>
+                {% endif %} 
+                <span>
+                    {{ message.created_at|date:"d.m.Y H:i" }}
+                </span>
+            </div>
+
+            <p class="message-email">
+                {{ message.email }}
+            </p>
+
+            <p class="message-content">
+                {{ message.message }}
+            </p>
+            <a href="{% url 'message_detail' message.id %}"
+                class="message-detail-link">
+                Zobraziť detail →
+            </a>
+
+        </div>
+    {% empty %}
+        <p>Zatiaľ nemáš žiadne správy.</p>
+    {% endfor %}
+    </div>
+
+        <div class="dashboard-card">
+            <h2>{{ projects_count }}</h2>
+            <p>Projekty</p>
+        </div>
+
+        <div class="dashboard-card">
+            <h2>{{ messages_count }}</h2>
+            <p>Prijaté správy</p>
+        </div>
+
+
+        <div class="dashboard-card">
+            <h2>{{ unread_count }}</h2>
+            <p>Neprečítané správy</p>
+        </div>
+
+ </div>
+</section>
+
+{% endblock %}

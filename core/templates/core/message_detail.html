@@ -1,0 +1,85 @@
+
+{% extends "core/base.html" %}
+
+{% block title %}Detail správy | Moje portfólio{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-section">
+
+    <a href="{% url 'dashboard' %}"
+       class="back-link">
+        ← Späť na Dashboard
+    </a>
+
+    <h1>Detail správy</h1>
+
+
+{% if message.is_read %}
+    <span class="message-status read">
+        Prečítaná
+    </span>
+{% else %}
+    <span class="message-status unread">
+        Neprečítaná
+    </span>
+{% endif %}
+
+
+    <div class="message-detail-card">
+
+    {% if perms.core.change_contactmessage %}
+
+<form
+    method="POST"
+    action="{% url 'toggle_message_read' message.id %}"
+    class="message-action-form"
+>
+    {% csrf_token %}
+
+    <button type="submit" class="btn-primary">
+        {% if message.is_read %}
+            Označiť ako neprečítanú
+        {% else %}
+            Označiť ako prečítanú
+        {% endif %}
+    </button>
+</form>
+
+{% endif %}
+
+{% if perms.core.delete_contactmessage %}
+
+<a href="{% url 'delete_message' message.id %}"
+   class="delete-link">
+    Vymazať správu
+</a>
+
+{% endif %}
+
+
+        <div class="message-detail-field">
+            <span>Odosielateľ</span>
+            <h2>{{ message.name }}</h2>
+            <p>{{ message.email }}</p>
+        </div>
+
+        <div class="message-detail-field">
+            <span>Dátum prijatia</span>
+            <p>
+                {{ message.created_at|date:"d.m.Y H:i" }}
+            </p>
+        </div>
+
+        <div class="message-detail-field">
+            <span>Správa</span>
+            <p class="message-detail-content">
+                {{ message.message }}
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,54 @@
+
+{% extends "core/base.html" %}
+
+{% block title %}Vymazať správu | Moje portfólio{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-section">
+
+    <a href="{% url 'message_detail' message.id %}"
+       class="back-link">
+        ← Späť na detail správy
+    </a>
+
+    <div class="delete-card">
+
+        <h1>Vymazať správu?</h1>
+
+        <p>
+            Naozaj chceš vymazať správu
+            od <strong>{{ message.name }}</strong>?
+        </p>
+
+        <div class="delete-preview">
+            <p>{{ message.message|truncatechars:200 }}</p>
+        </div>
+
+        <p class="delete-warning">
+            Táto operácia je nevratná.
+        </p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="delete-actions">
+
+                <a href="{% url 'message_detail' message.id %}"
+                   class="cancel-button">
+                    Zrušiť
+                </a>
+
+                <button type="submit"
+                        class="delete-button">
+                    Vymazať správu
+                </button>
+
+            </div>
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}

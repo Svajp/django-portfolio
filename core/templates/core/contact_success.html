@@ -1,0 +1,23 @@
+
+{% extends "core/base.html" %}
+
+{% block title %}Správa odoslaná | Moje portfólio{% endblock %}
+
+{% block content %}
+
+<section class="contact-section">
+    <div class="success-card">
+        <h1>Správa bola prijatá!</h1>
+
+        <p>
+            Ďakujem za tvoju správu.
+            Ozvem sa ti hneď, ako to bude možné.
+        </p>
+
+        <a href="{% url 'home' %}" class="btn-primary">
+            Späť na úvod
+        </a>
+    </div>
+</section>
+
+{% endblock %}
